@@ -16,8 +16,8 @@ const notoSerifJP = Noto_Serif_JP({
 })
 
 export const metadata: Metadata = {
-  title: 'SENKIN 株式会社 | センキン 株式会社',
-  description: '都市生活とアウトドアの価値を融合し、機能性とデザイン性を兼ね備えたバッグとライフスタイルプロダクトを日本市場へ届けます。',
+  title: 'SENKIN株式会社 | 日本市場向けクロスボーダーEC',
+  description: 'SENKIN株式会社は日本市場に特化した越境EC企業です。TikTokを活用し、フィットネス・アウトドア分野の商品販売とブランド運営を支援しています。',
 }
 
 export default function RootLayout({

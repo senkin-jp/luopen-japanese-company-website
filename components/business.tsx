@@ -3,36 +3,29 @@
 import { motion } from "framer-motion"
 import { useInView } from "framer-motion"
 import { useRef } from "react"
-import { Store, ShoppingCart, Truck, Wifi } from "lucide-react"
+import { Globe, Package, Video } from "lucide-react"
 
 const services = [
   {
     number: "01",
-    icon: Store,
-    title: "代理販売",
+    icon: Globe,
+    title: "越境EC運営",
     description:
-      "国内外ブランドの商品を日本市場に向けて展開し、各ブランドの魅力や特性を活かした販売戦略を構築しています。商品そのものの品質だけでなく、ブランドの世界観や訴求方法も含めて価値として届けることを重視し、市場に適した形で継続的な展開を支援しています。",
+      "TikTok Shopを中心に、日本市場向けの販売チャネルを構築し、商品の販売機会を最大化します。",
   },
   {
     number: "02",
-    icon: ShoppingCart,
-    title: "EC運営",
+    icon: Package,
+    title: "商品選定・企画",
     description:
-      "TikTok Shop、各種ECモール、オンラインチャネルを活用し、ブランドや商品の販売機会を広げています。商品ページの整備、販売導線の設計、訴求の最適化などを通じて、お客様が商品をより理解しやすく、購入しやすい環境づくりを行っています。",
+      "日本市場のニーズに基づいた商品選定を行い、フィットネス・アウトドア分野に特化した商品展開を行っています。",
   },
   {
     number: "03",
-    icon: Truck,
-    title: "卸売対応",
+    icon: Video,
+    title: "コンテンツ販売",
     description:
-      "法人取引や各種販売先との連携を通じて、安定した流通体制の構築を進めています。商品供給だけでなく、継続的な取引関係や販路拡大も重視し、各取引先にとって実用性の高い提案を行うことで、長期的なビジネスの成長につながる体制づくりを目指しています。",
-  },
-  {
-    number: "04",
-    icon: Wifi,
-    title: "通信サービス",
-    description:
-      "インターネット回線や電話サービスをはじめとした通信環境に関するサポートを行い、個人・法人それぞれの利用環境に応じたご提案を進めています。日常生活や事業運営において欠かせない通信インフラをより快適かつ安定的に利用できるよう、ニーズに合わせた導入支援とサービス展開を行っています。",
+      "TikTokを活用した動画コンテンツにより、商品の魅力を伝え、購買につなげる仕組みを構築しています。",
   },
 ]
 
@@ -54,14 +47,9 @@ export function Business() {
             BUSINESS
           </p>
           <h2 className="font-serif text-3xl md:text-4xl mb-6">事業内容</h2>
-          <p className="text-muted-foreground max-w-3xl mx-auto text-pretty">
-            拓海商貿株式会社では、ブランド展開、EC運営、卸売対応に加え、
-            通信サービス分野においても、お客様の多様なニーズに応える事業を展開しています。
-            商品・サービスの価値を的確に届けるため、実用性と継続性を重視した体制づくりを進めています。
-          </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid md:grid-cols-3 gap-8">
           {services.map((service, index) => (
             <ServiceCard key={service.title} service={service} index={index} />
           ))}
@@ -88,22 +76,18 @@ function ServiceCard({
       initial={{ opacity: 0, y: 40 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.6, delay: index * 0.1 }}
-      className="bg-card p-8 hover:shadow-lg transition-shadow"
+      className="bg-card p-8 hover:shadow-lg transition-shadow text-center"
     >
-      <div className="flex items-start gap-4 mb-4">
-        <span className="text-4xl font-light text-muted-foreground/30">
-          {service.number}
-        </span>
-        <div className="flex-1">
-          <div className="flex items-center gap-3 mb-4">
-            <Icon className="w-5 h-5 text-foreground" />
-            <h3 className="font-medium text-lg">{service.title}</h3>
-          </div>
-          <p className="text-sm text-muted-foreground leading-relaxed text-pretty">
-            {service.description}
-          </p>
-        </div>
+      <span className="text-5xl font-light text-muted-foreground/20 block mb-4">
+        {service.number}
+      </span>
+      <div className="flex justify-center mb-4">
+        <Icon className="w-8 h-8 text-foreground" />
       </div>
+      <h3 className="font-medium text-lg mb-4">{service.title}</h3>
+      <p className="text-sm text-muted-foreground leading-relaxed text-pretty">
+        {service.description}
+      </p>
     </motion.div>
   )
 }

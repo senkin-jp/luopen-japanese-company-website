@@ -1,13 +1,10 @@
 import { Header } from "@/components/header"
 import { Hero } from "@/components/hero"
-import { Concept } from "@/components/concept"
-import { FeaturedBrand } from "@/components/featured-brand"
-import { Products } from "@/components/products"
-import { VideoStory } from "@/components/video-story"
-import { NewBrands } from "@/components/new-brands"
+import { About } from "@/components/about"
 import { Business } from "@/components/business"
-import { Partners } from "@/components/partners"
+import { Products } from "@/components/products"
 import { ShopCTA } from "@/components/shop-cta"
+import { Partners } from "@/components/partners"
 import { Contact } from "@/components/contact"
 import { Footer } from "@/components/footer"
 
@@ -16,14 +13,11 @@ export default function Home() {
     <main className="min-h-screen">
       <Header />
       <Hero />
-      <Concept />
-      <FeaturedBrand />
-      <Products />
-      <VideoStory />
-      <NewBrands />
+      <About />
       <Business />
-      <Partners />
+      <Products />
       <ShopCTA />
+      <Partners />
       <Contact />
       <Footer />
     </main>

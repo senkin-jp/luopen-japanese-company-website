@@ -10,7 +10,7 @@ export function ShopCTA() {
   const isInView = useInView(ref, { once: true, margin: "-100px" })
 
   return (
-    <section className="py-24 md:py-32 bg-primary text-primary-foreground">
+    <section id="tiktok" className="py-24 md:py-32 bg-primary text-primary-foreground">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <motion.div
           ref={ref}
@@ -22,13 +22,13 @@ export function ShopCTA() {
           <p className="text-sm tracking-[0.3em] text-primary-foreground/60 mb-4">
             TIKTOK SHOP
           </p>
+          <h2 className="font-serif text-3xl md:text-4xl mb-6">販売チャネル</h2>
           <p className="text-primary-foreground/80 max-w-2xl mx-auto mb-8 text-pretty">
-            当社の商品は、TikTok Shopでも順次展開を進めています。
-            最新の商品情報や販売状況につきましては、下記リンクよりご確認いただけます。
+            TikTokを活用した販売を軸に、コンテンツとECを融合した販売モデルを展開しています。現在、日本市場向けの販売体制を段階的に構築中です。
           </p>
 
           <div className="bg-primary-foreground/10 backdrop-blur-sm p-8 max-w-md mx-auto">
-            <h3 className="font-medium mb-4">公式ショップはこちら</h3>
+            <h3 className="font-medium mb-4">TikTok Shop</h3>
             <p className="text-sm text-primary-foreground/70 mb-6">
               商品ラインアップや最新情報は、TikTok Shop よりご覧いただけます。
             </p>

@@ -52,19 +52,27 @@ export function Hero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="font-serif text-4xl md:text-6xl lg:text-7xl text-primary-foreground leading-tight mb-8 text-balance"
+          className="font-serif text-4xl md:text-6xl lg:text-7xl text-primary-foreground leading-tight mb-6 text-balance"
         >
-          都市に生き、自然を纏う。
+          日本市場向けクロスボーダーEC
         </motion.h1>
 
         <motion.p
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="text-primary-foreground/70 text-base md:text-lg max-w-2xl mx-auto leading-relaxed mb-12 text-pretty"
+          className="text-primary-foreground/80 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-4 text-pretty"
         >
-          SENKIN 株式会社は、都市生活とアウトドアの価値を融合し、
-          機能性とデザイン性を兼ね備えたバッグとライフスタイルプロダクトを日本市場へ届けます。
+          TikTokを活用し、商品販売とブランド運営を支援
+        </motion.p>
+
+        <motion.p
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.5 }}
+          className="text-primary-foreground/50 text-sm max-w-xl mx-auto leading-relaxed mb-12"
+        >
+          フィットネス・アウトドア領域を中心に展開
         </motion.p>
 
         <motion.div
@@ -74,17 +82,17 @@ export function Hero() {
           className="flex flex-col sm:flex-row gap-4 justify-center"
         >
           <Link
-            href="#brands"
+            href="#business"
             className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary-foreground text-primary font-medium tracking-wider hover:bg-primary-foreground/90 transition-colors"
           >
-            VIEW BRANDS
+            事業内容
             <ArrowRight className="w-4 h-4" />
           </Link>
           <Link
-            href="#business"
+            href="#about"
             className="inline-flex items-center justify-center gap-2 px-8 py-4 border border-primary-foreground/30 text-primary-foreground font-medium tracking-wider hover:bg-primary-foreground/10 transition-colors"
           >
-            ABOUT US
+            会社概要
           </Link>
         </motion.div>
       </div>

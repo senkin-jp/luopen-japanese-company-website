@@ -6,24 +6,28 @@ import { useRef } from "react"
 
 const products = [
   {
-    name: "TAJEZZO N6mini",
-    description: "ミニマルな外観と高い収納性を兼ね備えた定番モデル。",
-    image: "https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=600&q=80",
+    name: "フィットネス用品",
+    description: "トレーニングに必要な機能性と実用性を兼ね備えたアイテム。",
+    image:
+      "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600&q=80",
   },
   {
-    name: "TAJEZZO N2",
-    description: "移動の多い日常にフィットする、軽快なショルダースタイル。",
-    image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80",
+    name: "アウトドア製品",
+    description: "アクティブなシーンで活躍する高品質なギア。",
+    image:
+      "https://images.unsplash.com/photo-1551632811-561732d1e306?w=600&q=80",
   },
   {
-    name: "TAJEZZO N6S",
-    description: "通勤・通学・短距離移動に適したバランスの良いモデル。",
-    image: "https://images.unsplash.com/photo-1547949003-9792a18a2601?w=600&q=80",
+    name: "スポーツウェア",
+    description: "日常からアクティブシーンまで対応するウェア。",
+    image:
+      "https://images.unsplash.com/photo-1556906781-9a412961c28c?w=600&q=80",
   },
   {
-    name: "TAJEZZO N13",
-    description: "都市的なルックスと旅先での実用性を両立したデザイン。",
-    image: "https://images.unsplash.com/photo-1581605405669-fcdf81165afa?w=600&q=80",
+    name: "アクセサリー",
+    description: "機能性を重視した実用的なアイテム。",
+    image:
+      "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80",
   },
 ]
 
@@ -44,11 +48,9 @@ export function Products() {
           <p className="text-sm tracking-[0.3em] text-muted-foreground mb-4">
             PRODUCTS
           </p>
-          <h2 className="font-serif text-3xl md:text-4xl mb-6">
-            TAJEZZO 商品展示
-          </h2>
-          <p className="text-muted-foreground">
-            TAJEZZO の代表的なアイテムをご紹介します。
+          <h2 className="font-serif text-3xl md:text-4xl mb-6">取扱商品</h2>
+          <p className="text-muted-foreground max-w-2xl mx-auto text-pretty">
+            フィットネス用品・アウトドア製品を中心に、機能性と実用性を重視した商品ラインアップを展開しています。日常からアクティブシーンまで幅広く対応する商品を取り扱っています。
           </p>
         </motion.div>
 
