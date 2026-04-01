@@ -45,7 +45,7 @@ export function Hero() {
           transition={{ duration: 0.8 }}
           className="text-primary-foreground/60 text-sm tracking-[0.3em] mb-6"
         >
-          TAKUMI TRADING CO., LTD.
+          SENKIN CO., LTD.
         </motion.p>
 
         <motion.h1
@@ -63,7 +63,7 @@ export function Hero() {
           transition={{ duration: 0.8, delay: 0.4 }}
           className="text-primary-foreground/70 text-base md:text-lg max-w-2xl mx-auto leading-relaxed mb-12 text-pretty"
         >
-          拓海商貿株式会社は、都市生活とアウトドアの価値を融合し、
+          SENKIN 株式会社は、都市生活とアウトドアの価値を融合し、
           機能性とデザイン性を兼ね備えたバッグとライフスタイルプロダクトを日本市場へ届けます。
         </motion.p>
 

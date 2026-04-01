@@ -7,10 +7,10 @@ export function Footer() {
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div>
             <p className="text-lg font-medium tracking-wider mb-2">
-              拓海商貿株式会社
+              SENKIN 株式会社
             </p>
             <p className="text-sm text-primary-foreground/60">
-              Takumi Trading Co., Ltd.
+              センキン 株式会社
             </p>
           </div>
 
@@ -50,7 +50,7 @@ export function Footer() {
 
         <div className="border-t border-primary-foreground/10 mt-8 pt-8 text-center">
           <p className="text-sm text-primary-foreground/40">
-            © {new Date().getFullYear()} 拓海商貿株式会社. All rights reserved.
+            © {new Date().getFullYear()} SENKIN 株式会社. All rights reserved.
           </p>
         </div>
       </div>

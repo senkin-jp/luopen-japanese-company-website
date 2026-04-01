@@ -35,7 +35,7 @@ export function Header() {
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <div className="flex items-center justify-between h-20">
           <Link href="/" className="text-lg font-medium tracking-wider">
-            拓海商貿株式会社
+            SENKIN 株式会社
           </Link>
 
           {/* Desktop Navigation */}

@@ -37,7 +37,7 @@ export function Contact() {
           >
             <Building2 className="w-6 h-6 mx-auto mb-4 text-muted-foreground" />
             <p className="text-sm text-muted-foreground mb-2">Company</p>
-            <p className="font-medium">拓海商貿株式会社</p>
+            <p className="font-medium">SENKIN 株式会社</p>
           </motion.div>
 
           <motion.div
@@ -64,10 +64,10 @@ export function Contact() {
             <Mail className="w-6 h-6 mx-auto mb-4 text-muted-foreground" />
             <p className="text-sm text-muted-foreground mb-2">Email</p>
             <a
-              href="mailto:info@takumi-trading.com"
+              href="mailto:info@senkin.co.jp"
               className="font-medium hover:underline"
             >
-              info@takumi-trading.com
+              info@senkin.co.jp
             </a>
           </motion.div>
         </div>

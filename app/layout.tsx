@@ -16,7 +16,7 @@ const notoSerifJP = Noto_Serif_JP({
 })
 
 export const metadata: Metadata = {
-  title: '拓海商貿株式会社 | Takumi Trading Co., Ltd.',
+  title: 'SENKIN 株式会社 | センキン 株式会社',
   description: '都市生活とアウトドアの価値を融合し、機能性とデザイン性を兼ね備えたバッグとライフスタイルプロダクトを日本市場へ届けます。',
 }
 

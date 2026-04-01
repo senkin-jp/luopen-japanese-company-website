@@ -12,8 +12,10 @@ const newBrands = [
     description:
       "時行は、登山やトレッキングシーンに寄り添う実用性を重視したブランドです。安定した使用感と携行性を兼ね備えた登山用品を通じて、自然の中での移動をより快適に支えます。",
     product: "時行 トレッキングポール",
-    productDesc: "登山やトレッキング時の安定した歩行を支える、実用性に優れた登山杖です。",
-    image: "https://images.unsplash.com/photo-1551632811-561732d1e306?w=600&q=80",
+    productDesc:
+      "登山やトレッキング時の安定した歩行を支える、実用性に優れた登山杖です。",
+    image:
+      "https://images.unsplash.com/photo-1551632811-561732d1e306?w=600&q=80",
   },
   {
     number: "02",
@@ -22,10 +24,12 @@ const newBrands = [
     description:
       "catchwindは、アウトドアシーンにおける視界の快適性と保護性を追求するブランドです。機能性とスポーティーなデザイン性を兼ね備えたアイウェアを通じて、自然の中での体験価値を高めます。",
     product: "catchwind 護目鏡",
-    productDesc: "風や光、砂ぼこりなどから視界を守り、快適性を高めるアウトドア用アイウェアです。",
-    image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600&q=80",
+    productDesc:
+      "風や光、砂ぼこりなどから視界を守り、快適性を高めるアウトドア用アイウェアです。",
+    image:
+      "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600&q=80",
   },
-]
+] as const
 
 export function NewBrands() {
   const ref = useRef(null)
