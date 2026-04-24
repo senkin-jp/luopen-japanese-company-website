@@ -1,23 +1,45 @@
 import type { Metadata } from 'next'
 import { Noto_Sans_JP, Noto_Serif_JP } from 'next/font/google'
-import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
-const notoSansJP = Noto_Sans_JP({ 
+// 日本語メインの本文書体（サンセリフ）
+const notoSansJP = Noto_Sans_JP({
   subsets: ["latin"],
   variable: '--font-sans',
-  weight: ['300', '400', '500', '700']
+  weight: ['300', '400', '500', '700'],
 })
 
-const notoSerifJP = Noto_Serif_JP({ 
+// 見出し・キービジュアルで使う明朝系書体
+const notoSerifJP = Noto_Serif_JP({
   subsets: ["latin"],
   variable: '--font-serif',
-  weight: ['400', '500', '600', '700']
+  weight: ['400', '500', '600', '700'],
 })
 
+// コーポレートサイトの SEO / SNS シェア用メタデータ。
+// 指示書のキーワード（TikTok Shop / クロスボーダーEC / 日本市場 / EC運営 / ブランド支援）を盛り込み、
+// 銀行・ビザ・商談などで第三者が確認した際にも事業内容が一目で伝わる内容にする。
 export const metadata: Metadata = {
-  title: '拓海商貿株式会社 | Takumi Trading Co., Ltd.',
-  description: '都市生活とアウトドアの価値を融合し、機能性とデザイン性を兼ね備えたバッグとライフスタイルプロダクトを日本市場へ届けます。',
+  title: 'SENKIN株式会社 | TikTok Shopを軸としたクロスボーダーEC運営会社',
+  description:
+    'SENKIN株式会社は、TikTok Shopを軸とした日本・米国・南米市場向けのクロスボーダーEC運営会社です。EC運営、アカウント孵化、ブランド支援、卸売チャネルを通じて、ブランドの日本市場進出と海外展開を支援します。',
+  keywords: [
+    'TikTok Shop',
+    'クロスボーダーEC',
+    '越境EC',
+    '日本市場',
+    'EC運営',
+    'ブランド支援',
+    'SENKIN株式会社',
+    'TikTok電商',
+  ],
+  openGraph: {
+    title: 'SENKIN株式会社 | TikTok Shopを軸としたクロスボーダーEC運営会社',
+    description:
+      'TikTok Shopを中心に、日本・米国・南米市場におけるEC運営・ブランド展開・販売チャネル構築を支援するクロスボーダーEC運営会社です。',
+    locale: 'ja_JP',
+    type: 'website',
+  },
 }
 
 export default function RootLayout({
@@ -29,7 +51,6 @@ export default function RootLayout({
     <html lang="ja">
       <body className={`${notoSansJP.variable} ${notoSerifJP.variable} font-sans antialiased`}>
         {children}
-        <Analytics />
       </body>
     </html>
   )
