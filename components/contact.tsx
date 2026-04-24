@@ -8,7 +8,7 @@
 
 import { motion, useInView } from "framer-motion"
 import { useRef, useState } from "react"
-import { Mail, MapPin, Building2, Send } from "lucide-react"
+import { Mail, MapPin, Building2, Send, Globe } from "lucide-react"
 
 // フォームデータの型。必須項目のみで構成する。
 type ContactForm = {
@@ -57,7 +57,7 @@ export function Contact() {
         form.content,
       ].join("\n")
     )
-    window.location.href = `mailto:info@senkin.co.jp?subject=${subject}&body=${body}`
+    window.location.href = `mailto:info@senkin.jp?subject=${subject}&body=${body}`
   }
 
   return (
@@ -106,9 +106,11 @@ export function Contact() {
                 Address
               </p>
               <p className="font-medium leading-relaxed">
-                東京都豊島区池袋
+                〒557-0015
                 <br />
-                1丁目12番地-1
+                大阪府大阪市西成区花園南
+                <br />
+                二丁目7番-8 泰山ビル510室
               </p>
             </div>
 
@@ -118,10 +120,25 @@ export function Contact() {
                 Email
               </p>
               <a
-                href="mailto:info@senkin.co.jp"
+                href="mailto:info@senkin.jp"
                 className="font-medium hover:underline"
               >
-                info@senkin.co.jp
+                info@senkin.jp
+              </a>
+            </div>
+
+            <div className="bg-secondary p-6">
+              <Globe className="w-5 h-5 mb-3 text-muted-foreground" />
+              <p className="text-xs tracking-[0.2em] text-muted-foreground mb-2">
+                Website
+              </p>
+              <a
+                href="https://www.senkin.jp"
+                target="_blank"
+                rel="noreferrer"
+                className="font-medium hover:underline"
+              >
+                www.senkin.jp
               </a>
             </div>
           </motion.div>

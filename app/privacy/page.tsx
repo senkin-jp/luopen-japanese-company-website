@@ -108,9 +108,19 @@ export default function PrivacyPage() {
         <p className="pt-2">
           SENKIN株式会社
           <br />
-          〒171-0014 東京都豊島区池袋 1丁目12番地-1
+          〒557-0015 大阪府大阪市西成区花園南二丁目7番-8 泰山ビル510室
           <br />
-          メールアドレス：info@senkin.co.jp
+          メールアドレス：info@senkin.jp
+          <br />
+          公式サイト：
+          <a
+            href="https://www.senkin.jp"
+            className="underline underline-offset-4"
+            target="_blank"
+            rel="noreferrer"
+          >
+            www.senkin.jp
+          </a>
         </p>
       </LegalSection>
     </LegalLayout>

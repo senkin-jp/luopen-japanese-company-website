@@ -1,5 +1,14 @@
 # Change Log
 
+## 2026-04-24（第二次更新）
+
+- 更新公司的官方联系方式（PR #2 同分支追加提交）：
+  - **会社名**：SENKIN株式会社（変更なし）
+  - **住所**：〒557-0015 大阪府大阪市西成区花園南二丁目7番-8 泰山ビル510室（东京旧地址全替换）
+  - **Email**：`info@senkin.jp`（从 `info@senkin.co.jp` 统一修改）
+  - **公式サイト**：`https://www.senkin.jp` を COMPANY / CONTACT / Footer / 特商法 / プライバシーポリシーに掲載
+- 影响文件：`app/layout.tsx`（OG URL/site name 補充）・`components/footer.tsx`・`components/company.tsx`・`components/contact.tsx`（Website カード追加）・`app/legal/page.tsx`・`app/privacy/page.tsx`
+
 ## 2026-04-24
 
 - 将网站重构为 **SENKIN株式会社** 跨境电商官网（商务导向），完全日文化。

@@ -35,10 +35,36 @@ export function Footer() {
             <p className="text-sm text-primary-foreground/60 mb-4">
               SENKIN Co., Ltd.
             </p>
-            <p className="text-sm text-primary-foreground/70 leading-relaxed max-w-md">
+            <p className="text-sm text-primary-foreground/70 leading-relaxed max-w-md mb-4">
               TikTok Shopを軸としたクロスボーダーEC運営会社。
               日本・米国・南米市場におけるEC運営・ブランド支援・卸売チャネル構築を展開しています。
             </p>
+            {/* 連絡先ブロック：銀行・ビザ・お取引時の確認用途で活用される情報 */}
+            <ul className="space-y-1 text-sm text-primary-foreground/70">
+              <li>
+                〒557-0015 大阪府大阪市西成区花園南二丁目7番-8 泰山ビル510室
+              </li>
+              <li>
+                Email：
+                <a
+                  href="mailto:info@senkin.jp"
+                  className="hover:text-primary-foreground underline underline-offset-4"
+                >
+                  info@senkin.jp
+                </a>
+              </li>
+              <li>
+                Web：
+                <a
+                  href="https://www.senkin.jp"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-primary-foreground underline underline-offset-4"
+                >
+                  www.senkin.jp
+                </a>
+              </li>
+            </ul>
           </div>
 
           {/* サイトナビ */}

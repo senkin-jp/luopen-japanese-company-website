@@ -39,6 +39,8 @@ export const metadata: Metadata = {
       'TikTok Shopを中心に、日本・米国・南米市場におけるEC運営・ブランド展開・販売チャネル構築を支援するクロスボーダーEC運営会社です。',
     locale: 'ja_JP',
     type: 'website',
+    siteName: 'SENKIN株式会社',
+    url: 'https://www.senkin.jp',
   },
 }
 

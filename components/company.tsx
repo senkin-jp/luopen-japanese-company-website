@@ -9,7 +9,16 @@ import { useRef } from "react"
 
 // 会社概要の項目。
 // 所在地やメールアドレスは取材時に差し替え可能なよう、配列として定義する。
-const infoRows: { label: string; value: string }[] = [
+// - link: 値を外部リンク／mailto として描画したい場合に指定（指定がなければ純テキスト）。
+// - linkLabel: リンクとして表示する文言（省略時は link と同じ値を表示）。
+type InfoRow = {
+  label: string
+  value: string
+  link?: string
+  linkLabel?: string
+}
+
+const infoRows: InfoRow[] = [
   { label: "会社名", value: "SENKIN株式会社（SENKIN Co., Ltd.）" },
   {
     label: "事業内容",
@@ -26,11 +35,20 @@ const infoRows: { label: string; value: string }[] = [
   },
   {
     label: "本社所在地",
-    value: "東京都豊島区池袋 1丁目12番地-1",
+    value:
+      "〒557-0015 大阪府大阪市西成区花園南二丁目7番-8 泰山ビル510室",
+  },
+  {
+    label: "公式サイト",
+    value: "https://www.senkin.jp",
+    link: "https://www.senkin.jp",
+    linkLabel: "www.senkin.jp",
   },
   {
     label: "お問い合わせ",
-    value: "info@senkin.co.jp",
+    value: "info@senkin.jp",
+    link: "mailto:info@senkin.jp",
+    linkLabel: "info@senkin.jp",
   },
 ]
 
@@ -75,7 +93,20 @@ export function Company() {
                 {row.label}
               </dt>
               <dd className="p-5 md:p-6 text-sm text-foreground/90 leading-relaxed break-words">
-                {row.value}
+                {row.link ? (
+                  <a
+                    href={row.link}
+                    target={row.link.startsWith("http") ? "_blank" : undefined}
+                    rel={
+                      row.link.startsWith("http") ? "noreferrer" : undefined
+                    }
+                    className="underline underline-offset-4 hover:text-foreground"
+                  >
+                    {row.linkLabel ?? row.value}
+                  </a>
+                ) : (
+                  row.value
+                )}
               </dd>
             </div>
           ))}

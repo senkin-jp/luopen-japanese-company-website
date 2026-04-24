@@ -39,12 +39,22 @@ export default function LegalPage() {
           <LegalRow label="販売業者">SENKIN株式会社</LegalRow>
           <LegalRow label="運営責任者">代表取締役</LegalRow>
           <LegalRow label="所在地">
-            〒171-0014
+            〒557-0015
             <br />
-            東京都豊島区池袋 1丁目12番地-1
+            大阪府大阪市西成区花園南二丁目7番-8 泰山ビル510室
           </LegalRow>
           <LegalRow label="お問い合わせ">
-            メールアドレス：info@senkin.co.jp
+            メールアドレス：info@senkin.jp
+            <br />
+            公式サイト：
+            <a
+              href="https://www.senkin.jp"
+              className="underline underline-offset-4"
+              target="_blank"
+              rel="noreferrer"
+            >
+              www.senkin.jp
+            </a>
             <br />
             ※ お電話でのお問い合わせは、メールにて事前にお問い合わせ時間を調整させていただきます。
           </LegalRow>
