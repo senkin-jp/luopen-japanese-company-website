@@ -1,5 +1,15 @@
 # Change Log
 
+## 2026-04-26
+
+- **ファビコン**：SENKIN 向けコーポレートアイコン（濃紺地・白の「S」モノグラム・ゴールドのアーク）を `public/favicon.svg` に追加。
+- **ラスタアイコン**：`scripts/build-favicon.mjs` で `favicon.ico`（16/32/48）および `apple-touch-icon.png`（180）を生成。`pnpm run build` の前段で自動実行。
+- **依存**：開発用に `sharp` / `to-ico` を追加。`pnpm.onlyBuiltDependencies` に `sharp` を指定し CI でネイティブビルドが走るように設定。
+- **`app/layout.tsx`**：`metadata.icons` で favicon / Apple Touch を明示（`withBasePath` で GitHub Pages 子パス対応）。
+- **`lib/base-path.ts`**：`NEXT_PUBLIC_BASE_PATH` と同じ既定値でアセット URL にプレフィックスを付与。
+- **`next.config.mjs`**：`NEXT_PUBLIC_BASE_PATH=""` のとき `basePath` / `assetPrefix` を空にできるよう変更（独自ドメイン配信向け）。
+- 旧 `public/icon.svg`（Next デフォルト）を削除し、タブアイコンを SENKIN 用に一本化。
+
 ## 2026-04-24（Formspree お問い合わせ）
 
 - `components/contact.tsx`：お問い合わせを **Formspree**（`https://formspree.io/f/xkokeljp`）へ JSON POST するよう変更。送信中・成功・失敗の表示、`_replyto` / `_subject` を付与。
