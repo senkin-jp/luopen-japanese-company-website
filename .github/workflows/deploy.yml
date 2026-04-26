@@ -54,8 +54,10 @@ jobs:
             ${{ runner.os }}-pnpm-store-
 
       - name: Install dependencies
-        # 项目当前没有锁文件，使用 --no-frozen-lockfile 让 pnpm 允许在缺失锁文件时安装
-        run: pnpm install --no-frozen-lockfile
+        run: pnpm install --frozen-lockfile
+
+      - name: Audit dependencies (high severity and above)
+        run: pnpm audit --audit-level=high
 
       - name: Configure Pages
         id: pages
@@ -65,6 +67,9 @@ jobs:
         env:
           # 通过 base_path 注入子路径前缀，让生成的资源路径与 GitHub Pages 子目录匹配
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          # 任意：リポジトリ Secrets に `NEXT_PUBLIC_HCAPTCHA_SITE_KEY` を設定すると
+          # ビルド時に CSP とお問い合わせフォームに hCaptcha が組み込まれる。
+          NEXT_PUBLIC_HCAPTCHA_SITE_KEY: ${{ secrets.NEXT_PUBLIC_HCAPTCHA_SITE_KEY }}
         run: pnpm run build
 
       - name: Add .nojekyll file

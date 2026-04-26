@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Noto_Sans_JP, Noto_Serif_JP } from 'next/font/google'
 import { withBasePath } from '@/lib/base-path'
+import { getSecurityMetaTagsForHead } from '@/lib/csp'
 import './globals.css'
 
 // 日本語メインの本文書体（サンセリフ）
@@ -22,11 +23,12 @@ const notoSerifJP = Noto_Serif_JP({
 // 銀行・ビザ・商談などで第三者が確認した際にも事業内容が一目で伝わる内容にする。
 export const metadata: Metadata = {
   title: 'SENKIN株式会社 | TikTok Shopを軸としたクロスボーダーEC運営会社',
-  // タブ・アドレスバー用ファビコン（public/ 配下）。SVG はモダンブラウザ、ICO はレガシー向け。
+  // タブ・アドレスバー用ファビコン（public/ 配下）。SVG と PNG（16/32）を併用。
   icons: {
     icon: [
       { url: withBasePath('/favicon.svg'), type: 'image/svg+xml' },
-      { url: withBasePath('/favicon.ico'), sizes: '48x48' },
+      { url: withBasePath('/favicon-16x16.png'), sizes: '16x16', type: 'image/png' },
+      { url: withBasePath('/favicon-32x32.png'), sizes: '32x32', type: 'image/png' },
     ],
     apple: [
       {
@@ -64,8 +66,16 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  // CSP 等は http-equiv の meta が必要（metadata.other は name= になるため使用しない）。
+  const securityMeta = getSecurityMetaTagsForHead()
+
   return (
     <html lang="ja">
+      <head>
+        {securityMeta.map(({ httpEquiv, content }) => (
+          <meta key={httpEquiv} httpEquiv={httpEquiv} content={content} />
+        ))}
+      </head>
       <body className={`${notoSansJP.variable} ${notoSerifJP.variable} font-sans antialiased`}>
         {children}
       </body>

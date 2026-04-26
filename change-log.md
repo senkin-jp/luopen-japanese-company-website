@@ -1,10 +1,22 @@
 # Change Log
 
+## 2026-04-26（セキュリティ強化）
+
+- **CSP / メタセキュリティ**：`lib/csp.ts` で Content-Security-Policy を組み立て、`app/layout.tsx` の `<head>` に `http-equiv` の meta で注入（Formspree / Google Fonts / Unsplash、任意で hCaptcha）。`X-Frame-Options` / `Referrer-Policy` / `X-Content-Type-Options` / `Permissions-Policy` も同様。開発時のみ `script-src` に `unsafe-eval`（Next HMR 用）。
+- **お問い合わせ**：honeypot フィールド `_gotcha`、任意の **hCaptcha**（`NEXT_PUBLIC_HCAPTCHA_SITE_KEY` 設定時、`@hcaptcha/react-hcaptcha`）。送信 JSON に `h-captcha-response` を付与。
+- **依存監査**：`to-ico` を削除（transitive に critical が残るため）。ファビコンは `sharp` のみで `favicon-16x16.png` / `favicon-32x32.png` を生成。`next` を **16.2.3** に更新。CI で `pnpm audit --audit-level=high` を実行。
+- **Dependabot**：`.github/dependabot.yml` で週次 npm 更新。
+- **未使用削除**：`recharts` と `components/ui/chart.tsx` を削除（`dangerouslySetInnerHTML` 経路の削減）。
+- **デプロイ**：`pnpm install --frozen-lockfile` に変更。
+- **プライバシーポリシー**：Formspree および任意の hCaptcha への委託を追記。
+- **`SECURITY.md`**：運用チェックリストと脆弱性報告の案内。
+- **GitHub Actions**：ビルド時に `NEXT_PUBLIC_HCAPTCHA_SITE_KEY` を Secrets から注入可能に。
+
 ## 2026-04-26
 
 - **ファビコン**：SENKIN 向けコーポレートアイコン（濃紺地・白の「S」モノグラム・ゴールドのアーク）を `public/favicon.svg` に追加。
-- **ラスタアイコン**：`scripts/build-favicon.mjs` で `favicon.ico`（16/32/48）および `apple-touch-icon.png`（180）を生成。`pnpm run build` の前段で自動実行。
-- **依存**：開発用に `sharp` / `to-ico` を追加。`pnpm.onlyBuiltDependencies` に `sharp` を指定し CI でネイティブビルドが走るように設定。
+- **ラスタアイコン**：`scripts/build-favicon.mjs` で `favicon-16x16.png` / `favicon-32x32.png` および `apple-touch-icon.png`（180）を生成（後続で `to-ico` を廃止し PNG のみに変更、上記「セキュリティ強化」参照）。`pnpm run build` の前段で自動実行。
+- **依存**：開発用に `sharp` を追加。`pnpm.onlyBuiltDependencies` に `sharp` を指定し CI でネイティブビルドが走るように設定。
 - **`app/layout.tsx`**：`metadata.icons` で favicon / Apple Touch を明示（`withBasePath` で GitHub Pages 子パス対応）。
 - **`lib/base-path.ts`**：`NEXT_PUBLIC_BASE_PATH` と同じ既定値でアセット URL にプレフィックスを付与。
 - **`next.config.mjs`**：`NEXT_PUBLIC_BASE_PATH=""` のとき `basePath` / `assetPrefix` を空にできるよう変更（独自ドメイン配信向け）。

@@ -2,16 +2,21 @@
 
 // CONTACT セクション。
 // 必須項目：会社名 / 担当者名 / メールアドレス / お問い合わせ内容。
-// 静的サイト（GitHub Pages）ではサーバーがないため、
-// Formspree のエンドポイントへ JSON POST してメール通知を受け取る。
+// 静的サイト（GitHub Pages）では Formspree へ JSON POST。
+// セキュリティ：honeypot フィールド `_gotcha`、任意で hCaptcha（サイトキー設定時）。
 
 import { motion, useInView } from "framer-motion"
 import { useRef, useState } from "react"
 import { Mail, MapPin, Building2, Send, Globe } from "lucide-react"
 
+import { OptionalHCaptcha } from "@/components/optional-hcaptcha"
+
 // Formspree で発行したフォーム URL（環境変数で上書き可能：CI / プレビュー用）。
 const FORMSPREE_ENDPOINT =
   process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT ?? "https://formspree.io/f/xkokeljp"
+
+// hCaptcha サイトキー（任意）。未設定のときはウィジェットを表示しない。
+const HCAPTCHA_SITE_KEY = process.env.NEXT_PUBLIC_HCAPTCHA_SITE_KEY
 
 // フォームデータの型。必須項目のみで構成する。
 type ContactForm = {
@@ -36,18 +41,22 @@ export function Contact() {
     content: "",
   })
 
+  // hCaptcha トークン（サイトキー未設定時は常に空で送信可能）。
+  const [hcaptchaToken, setHcaptchaToken] = useState<string | null>(null)
+
   // 送信中・成功・失敗の UI 制御用。
   const [submitStatus, setSubmitStatus] = useState<SubmitStatus>("idle")
   const [errorMessage, setErrorMessage] = useState<string>("")
 
+  const hcaptchaRequired =
+    typeof HCAPTCHA_SITE_KEY === "string" && HCAPTCHA_SITE_KEY.length > 0
+
   // フィールド変更ハンドラ。
-  // input / textarea 共通で利用できるよう Union 型で受け取る。
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target
     setForm((prev) => ({ ...prev, [name]: value }))
-    // 再入力時は成功・エラー表示をリセットする。
     if (submitStatus === "success" || submitStatus === "error") {
       setSubmitStatus("idle")
       setErrorMessage("")
@@ -57,24 +66,43 @@ export function Contact() {
   // 送信ハンドラ：Formspree に JSON で POST する。
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+
+    if (hcaptchaRequired && !hcaptchaToken) {
+      setSubmitStatus("error")
+      setErrorMessage("送信前に認証（hCaptcha）を完了してください。")
+      return
+    }
+
     setSubmitStatus("loading")
     setErrorMessage("")
 
+    // honeypot：ボットが埋めた場合は空でない値が送られる。人間は常に空。
+    const formEl = e.currentTarget
+    const gotchaInput = formEl.elements.namedItem("_gotcha") as HTMLInputElement | null
+    const gotchaValue = gotchaInput?.value ?? ""
+
     try {
+      const payload: Record<string, string> = {
+        company: form.company,
+        name: form.name,
+        email: form.email,
+        message: form.content,
+        _replyto: form.email,
+        _subject: `[お問い合わせ] ${form.company} / ${form.name} 様`,
+        _gotcha: gotchaValue,
+      }
+
+      if (hcaptchaToken) {
+        payload["h-captcha-response"] = hcaptchaToken
+      }
+
       const response = await fetch(FORMSPREE_ENDPOINT, {
         method: "POST",
         headers: {
           Accept: "application/json",
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({
-          company: form.company,
-          name: form.name,
-          email: form.email,
-          message: form.content,
-          _replyto: form.email,
-          _subject: `[お問い合わせ] ${form.company} / ${form.name} 様`,
-        }),
+        body: JSON.stringify(payload),
       })
 
       const data = (await response.json().catch(() => ({}))) as {
@@ -86,6 +114,7 @@ export function Contact() {
       if (response.ok && data.ok !== false) {
         setSubmitStatus("success")
         setForm({ company: "", name: "", email: "", content: "" })
+        setHcaptchaToken(null)
       } else {
         setSubmitStatus("error")
         const msg =
@@ -105,7 +134,6 @@ export function Contact() {
   return (
     <section id="contact" className="py-24 md:py-32 bg-background">
       <div className="max-w-6xl mx-auto px-6 lg:px-12">
-        {/* セクション見出し */}
         <motion.div
           ref={ref}
           initial={{ opacity: 0, y: 60 }}
@@ -124,7 +152,6 @@ export function Contact() {
         </motion.div>
 
         <div className="grid md:grid-cols-[1fr_1.3fr] gap-10 lg:gap-14">
-          {/* 左：連絡先情報カード */}
           <motion.div
             initial={{ opacity: 0, x: -40 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
@@ -185,15 +212,24 @@ export function Contact() {
             </div>
           </motion.div>
 
-          {/* 右：お問い合わせフォーム（Formspree 経由で送信） */}
           <motion.form
             onSubmit={handleSubmit}
             initial={{ opacity: 0, x: 40 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="bg-card border border-border p-6 md:p-8 space-y-5"
+            className="bg-card border border-border p-6 md:p-8 space-y-5 relative"
           >
-            {/* 会社名（必須） */}
+            {/* honeypot：画面外。人間は触れない想定で空のまま送信。ボット対策。 */}
+            <input
+              type="text"
+              name="_gotcha"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="absolute opacity-0 pointer-events-none w-0 h-0 overflow-hidden"
+              defaultValue=""
+            />
+
             <div>
               <label htmlFor="company" className="block text-sm font-medium mb-2">
                 会社名 <span className="text-destructive">*</span>
@@ -211,7 +247,6 @@ export function Contact() {
               />
             </div>
 
-            {/* 担当者名（必須） */}
             <div>
               <label htmlFor="name" className="block text-sm font-medium mb-2">
                 ご担当者名 <span className="text-destructive">*</span>
@@ -229,7 +264,6 @@ export function Contact() {
               />
             </div>
 
-            {/* メールアドレス（必須） */}
             <div>
               <label htmlFor="email" className="block text-sm font-medium mb-2">
                 メールアドレス <span className="text-destructive">*</span>
@@ -247,7 +281,6 @@ export function Contact() {
               />
             </div>
 
-            {/* お問い合わせ内容（必須） */}
             <div>
               <label htmlFor="content" className="block text-sm font-medium mb-2">
                 お問い合わせ内容 <span className="text-destructive">*</span>
@@ -265,7 +298,18 @@ export function Contact() {
               />
             </div>
 
-            {/* 成功・エラーメッセージ */}
+            <OptionalHCaptcha
+              siteKey={HCAPTCHA_SITE_KEY}
+              onVerify={(token) => {
+                setHcaptchaToken(token)
+                if (submitStatus === "error") {
+                  setSubmitStatus("idle")
+                  setErrorMessage("")
+                }
+              }}
+              onExpire={() => setHcaptchaToken(null)}
+            />
+
             {submitStatus === "success" && (
               <p className="text-sm text-green-700 dark:text-green-400" role="status">
                 送信が完了しました。内容を確認のうえ、担当より折り返しご連絡いたします。
@@ -277,7 +321,6 @@ export function Contact() {
               </p>
             )}
 
-            {/* 送信ボタン */}
             <button
               type="submit"
               disabled={submitStatus === "loading"}
@@ -287,12 +330,17 @@ export function Contact() {
               <Send className="w-4 h-4" />
             </button>
 
-            {/* 送信に関する注意書き */}
             <p className="text-xs text-muted-foreground leading-relaxed pt-2">
               ※ フォーム送信は Formspree 経由で行われます。初回送信時は Formspree
               から確認メールが届く場合があります。
               <br />
               ※ 営業日3日以内にご返信いたします。
+              {hcaptchaRequired ? (
+                <>
+                  <br />
+                  ※ 認証（hCaptcha）を完了してから送信してください。
+                </>
+              ) : null}
             </p>
           </motion.form>
         </div>
