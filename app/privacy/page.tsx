@@ -15,7 +15,7 @@ export default function PrivacyPage() {
     <LegalLayout
       title="プライバシーポリシー"
       subtitle="PRIVACY POLICY"
-      updatedAt="2026年4月"
+      updatedAt="2026年4月26日"
     >
       {/* 基本方針 */}
       <LegalSection heading="基本方針">
@@ -32,6 +32,30 @@ export default function PrivacyPage() {
           当社は、お問い合わせフォームのご利用、お取引、各種ご相談などの過程において、
           適法かつ公正な手段によって個人情報を取得します。
           取得する情報には、会社名、ご担当者名、メールアドレス、お問い合わせ内容などが含まれます。
+        </p>
+        <p className="pt-4">
+          お問い合わせフォームの送信は、当社が利用する
+          <strong> Formspree, Inc.</strong>
+          （以下「Formspree」）のサーバーへ通信されます。
+          Formspree は送信内容を処理し、当社が指定する通知先メールアドレスへ転送するために利用されます。
+          Formspree の取扱いについては、同社のプライバシーポリシー
+          （
+          <a
+            href="https://formspree.io/legal/privacy-policy/"
+            className="underline underline-offset-4"
+            target="_blank"
+            rel="noreferrer"
+          >
+            https://formspree.io/legal/privacy-policy/
+          </a>
+          ）をご参照ください。
+        </p>
+        <p className="pt-4">
+          不正送信の防止のため、当社が設定する場合には
+          <strong> hCaptcha</strong>
+          （Intuition Machines, Inc.）による認証が表示されます。
+          その際、hCaptcha が端末情報等を取得する場合があります。
+          詳細は hCaptcha のプライバシーポリシーをご参照ください。
         </p>
       </LegalSection>
 
