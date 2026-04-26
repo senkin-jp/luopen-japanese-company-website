@@ -1,5 +1,10 @@
 # Change Log
 
+## 2026-04-24（Formspree お問い合わせ）
+
+- `components/contact.tsx`：お問い合わせを **Formspree**（`https://formspree.io/f/xkokeljp`）へ JSON POST するよう変更。送信中・成功・失敗の表示、`_replyto` / `_subject` を付与。
+- エンドポイントは `NEXT_PUBLIC_FORMSPREE_ENDPOINT` で上書き可能（デフォルトは上記 URL）。
+
 ## 2026-04-24（第二次更新）
 
 - 更新公司的官方联系方式（PR #2 同分支追加提交）：
@@ -23,7 +28,7 @@
   - `components/products.tsx`（PRODUCTS）：展示のみ、价格・购买按钮全撤除，统一追加 `※詳細はお問い合わせください`。
   - `components/partner.tsx`（PARTNER）：ブランドオーナー／メーカー／ECセラー／コンテンツクリエイター 募集。
   - `components/company.tsx`（COMPANY）：会社概要テーブル（银行・签证・商谈用）。
-  - `components/contact.tsx`（CONTACT）：必須 4 项表单（会社名 / 担当者名 / メール / 内容）＋ 连络信息，submit 时通过 `mailto:` 调起邮箱（适配静态托管）。
+  - `components/contact.tsx`（CONTACT）：必須 4 项表单（会社名 / 担当者名 / メール / 内容）＋ 连络信息（後続で Formspree 送信に変更、上記「Formspree」参照）。
   - `components/footer.tsx`：改为 SENKIN + サイトマップ + LEGAL リンク（特商法／プライバシー）。
   - `components/legal-layout.tsx`：法务页面通用布局。
 - 新增静态页面：
