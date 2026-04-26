@@ -1,0 +1,16 @@
+<!-- SENKIN corporate favicon: navy rounded square, white S monogram, gold arc. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="SENKIN">
+  <rect width="512" height="512" rx="112" fill="#0c1a2e"/>
+  <path
+    d="M96 352c80-120 240-120 320 0"
+    fill="none"
+    stroke="#c5a35a"
+    stroke-width="18"
+    stroke-linecap="round"
+    opacity="0.88"
+  />
+  <path
+    fill="#f4f6f8"
+    d="M338 168c0-44-36-72-96-72-58 0-94 26-94 66 0 36 22 58 78 72l34 10c54 16 78 42 78 88 0 56-48 96-128 96-62 0-108-22-132-62l52-34c18 28 48 46 90 46 52 0 82-22 82-56 0-34-20-52-72-66l-38-11c-58-17-86-44-86-90 0-52 44-88 118-88 56 0 96 20 116 56l-48 31z"
+  />
+</svg>

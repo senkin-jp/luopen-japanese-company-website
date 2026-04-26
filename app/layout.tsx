@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Noto_Sans_JP, Noto_Serif_JP } from 'next/font/google'
+import { withBasePath } from '@/lib/base-path'
 import './globals.css'
 
 // 日本語メインの本文書体（サンセリフ）
@@ -21,6 +22,20 @@ const notoSerifJP = Noto_Serif_JP({
 // 銀行・ビザ・商談などで第三者が確認した際にも事業内容が一目で伝わる内容にする。
 export const metadata: Metadata = {
   title: 'SENKIN株式会社 | TikTok Shopを軸としたクロスボーダーEC運営会社',
+  // タブ・アドレスバー用ファビコン（public/ 配下）。SVG はモダンブラウザ、ICO はレガシー向け。
+  icons: {
+    icon: [
+      { url: withBasePath('/favicon.svg'), type: 'image/svg+xml' },
+      { url: withBasePath('/favicon.ico'), sizes: '48x48' },
+    ],
+    apple: [
+      {
+        url: withBasePath('/apple-touch-icon.png'),
+        sizes: '180x180',
+        type: 'image/png',
+      },
+    ],
+  },
   description:
     'SENKIN株式会社は、TikTok Shopを軸とした日本・米国・南米市場向けのクロスボーダーEC運営会社です。EC運営、アカウント孵化、ブランド支援、卸売チャネルを通じて、ブランドの日本市場進出と海外展開を支援します。',
   keywords: [
