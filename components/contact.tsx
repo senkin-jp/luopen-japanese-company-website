@@ -2,13 +2,16 @@
 
 // CONTACT セクション。
 // 必須項目：会社名 / 担当者名 / メールアドレス / お問い合わせ内容。
-// 静的サイト（GitHub Pages）上で完結させるため、
-// 送信処理は mailto: リンクで既存メールクライアントを起動する方式で実装する。
-// ※ 将来、フォーム送信サービス（Formspree・Basin 等）連携への差し替えは可能。
+// 静的サイト（GitHub Pages）ではサーバーがないため、
+// Formspree のエンドポイントへ JSON POST してメール通知を受け取る。
 
 import { motion, useInView } from "framer-motion"
 import { useRef, useState } from "react"
 import { Mail, MapPin, Building2, Send, Globe } from "lucide-react"
+
+// Formspree で発行したフォーム URL（環境変数で上書き可能：CI / プレビュー用）。
+const FORMSPREE_ENDPOINT =
+  process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT ?? "https://formspree.io/f/xkokeljp"
 
 // フォームデータの型。必須項目のみで構成する。
 type ContactForm = {
@@ -17,6 +20,9 @@ type ContactForm = {
   email: string
   content: string
 }
+
+// 送信状態（ボタン無効化・メッセージ表示に使用）。
+type SubmitStatus = "idle" | "loading" | "success" | "error"
 
 export function Contact() {
   const ref = useRef(null)
@@ -30,6 +36,10 @@ export function Contact() {
     content: "",
   })
 
+  // 送信中・成功・失敗の UI 制御用。
+  const [submitStatus, setSubmitStatus] = useState<SubmitStatus>("idle")
+  const [errorMessage, setErrorMessage] = useState<string>("")
+
   // フィールド変更ハンドラ。
   // input / textarea 共通で利用できるよう Union 型で受け取る。
   const handleChange = (
@@ -37,27 +47,59 @@ export function Contact() {
   ) => {
     const { name, value } = e.target
     setForm((prev) => ({ ...prev, [name]: value }))
+    // 再入力時は成功・エラー表示をリセットする。
+    if (submitStatus === "success" || submitStatus === "error") {
+      setSubmitStatus("idle")
+      setErrorMessage("")
+    }
   }
 
-  // 送信ハンドラ：
-  // 静的サイトではサーバー送信が行えないため、フォーム内容をメール本文に整形して
-  // mailto: プロトコルでユーザーのメールクライアントを起動する。
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  // 送信ハンドラ：Formspree に JSON で POST する。
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    const subject = encodeURIComponent(
-      `[お問い合わせ] ${form.company} / ${form.name} 様`
-    )
-    const body = encodeURIComponent(
-      [
-        `会社名: ${form.company}`,
-        `ご担当者名: ${form.name}`,
-        `メールアドレス: ${form.email}`,
-        "",
-        "■ お問い合わせ内容",
-        form.content,
-      ].join("\n")
-    )
-    window.location.href = `mailto:info@senkin.jp?subject=${subject}&body=${body}`
+    setSubmitStatus("loading")
+    setErrorMessage("")
+
+    try {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          company: form.company,
+          name: form.name,
+          email: form.email,
+          message: form.content,
+          _replyto: form.email,
+          _subject: `[お問い合わせ] ${form.company} / ${form.name} 様`,
+        }),
+      })
+
+      const data = (await response.json().catch(() => ({}))) as {
+        ok?: boolean
+        error?: string
+        errors?: Array<{ message?: string }>
+      }
+
+      if (response.ok && data.ok !== false) {
+        setSubmitStatus("success")
+        setForm({ company: "", name: "", email: "", content: "" })
+      } else {
+        setSubmitStatus("error")
+        const msg =
+          data.errors?.map((err) => err.message).filter(Boolean).join(" ") ||
+          data.error ||
+          "送信に失敗しました。時間をおいて再度お試しください。"
+        setErrorMessage(msg)
+      }
+    } catch {
+      setSubmitStatus("error")
+      setErrorMessage(
+        "ネットワークエラーが発生しました。接続をご確認のうえ、再度お試しください。"
+      )
+    }
   }
 
   return (
@@ -143,7 +185,7 @@ export function Contact() {
             </div>
           </motion.div>
 
-          {/* 右：お問い合わせフォーム */}
+          {/* 右：お問い合わせフォーム（Formspree 経由で送信） */}
           <motion.form
             onSubmit={handleSubmit}
             initial={{ opacity: 0, x: 40 }}
@@ -164,7 +206,8 @@ export function Contact() {
                 value={form.company}
                 onChange={handleChange}
                 placeholder="例）株式会社サンプル"
-                className="w-full px-4 py-3 bg-background border border-border focus:outline-none focus:ring-2 focus:ring-primary/50 text-sm"
+                disabled={submitStatus === "loading"}
+                className="w-full px-4 py-3 bg-background border border-border focus:outline-none focus:ring-2 focus:ring-primary/50 text-sm disabled:opacity-50"
               />
             </div>
 
@@ -181,7 +224,8 @@ export function Contact() {
                 value={form.name}
                 onChange={handleChange}
                 placeholder="例）山田 太郎"
-                className="w-full px-4 py-3 bg-background border border-border focus:outline-none focus:ring-2 focus:ring-primary/50 text-sm"
+                disabled={submitStatus === "loading"}
+                className="w-full px-4 py-3 bg-background border border-border focus:outline-none focus:ring-2 focus:ring-primary/50 text-sm disabled:opacity-50"
               />
             </div>
 
@@ -198,7 +242,8 @@ export function Contact() {
                 value={form.email}
                 onChange={handleChange}
                 placeholder="例）contact@example.com"
-                className="w-full px-4 py-3 bg-background border border-border focus:outline-none focus:ring-2 focus:ring-primary/50 text-sm"
+                disabled={submitStatus === "loading"}
+                className="w-full px-4 py-3 bg-background border border-border focus:outline-none focus:ring-2 focus:ring-primary/50 text-sm disabled:opacity-50"
               />
             </div>
 
@@ -215,22 +260,37 @@ export function Contact() {
                 value={form.content}
                 onChange={handleChange}
                 placeholder="お問い合わせ内容をご記入ください"
-                className="w-full px-4 py-3 bg-background border border-border focus:outline-none focus:ring-2 focus:ring-primary/50 text-sm resize-y"
+                disabled={submitStatus === "loading"}
+                className="w-full px-4 py-3 bg-background border border-border focus:outline-none focus:ring-2 focus:ring-primary/50 text-sm resize-y disabled:opacity-50"
               />
             </div>
+
+            {/* 成功・エラーメッセージ */}
+            {submitStatus === "success" && (
+              <p className="text-sm text-green-700 dark:text-green-400" role="status">
+                送信が完了しました。内容を確認のうえ、担当より折り返しご連絡いたします。
+              </p>
+            )}
+            {submitStatus === "error" && errorMessage && (
+              <p className="text-sm text-destructive" role="alert">
+                {errorMessage}
+              </p>
+            )}
 
             {/* 送信ボタン */}
             <button
               type="submit"
-              className="inline-flex items-center justify-center gap-2 w-full md:w-auto px-8 py-4 bg-primary text-primary-foreground font-medium tracking-wider hover:bg-primary/90 transition-colors"
+              disabled={submitStatus === "loading"}
+              className="inline-flex items-center justify-center gap-2 w-full md:w-auto px-8 py-4 bg-primary text-primary-foreground font-medium tracking-wider hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:pointer-events-none"
             >
-              送信する
+              {submitStatus === "loading" ? "送信中…" : "送信する"}
               <Send className="w-4 h-4" />
             </button>
 
             {/* 送信に関する注意書き */}
             <p className="text-xs text-muted-foreground leading-relaxed pt-2">
-              ※ 送信ボタンを押すと、お使いのメールソフトが起動します。内容をご確認のうえ送信してください。
+              ※ フォーム送信は Formspree 経由で行われます。初回送信時は Formspree
+              から確認メールが届く場合があります。
               <br />
               ※ 営業日3日以内にご返信いたします。
             </p>
