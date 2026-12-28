@@ -1,72 +1,118 @@
 "use client"
 
 // PRODUCTS セクション。
-// 展示のみ（価格・購入ボタンは一切表示しない）、使用シーン説明を含む。
-// 各カードの末尾に「※詳細はお問い合わせください」を統一文言として表示する。
+// オンラインストア（https://shop.senkin.jp）の取扱商品を紹介し、各商品から購入ページへご案内する。
+// 価格は税込表示。在庫・配送・返品等の条件は、ストア内の各ポリシーに従う。
 
 import { motion, useInView } from "framer-motion"
 import { useRef } from "react"
 
+const SHOP_URL = "https://shop.senkin.jp"
+const SHOP_IMAGE_BASE = "https://cdn.shopify.com/s/files/1/1023/4848/9000/files/"
+
 // 取扱商品の構造。
-// - name: 商品名
-// - brand: 所属ブランド
-// - scene: 使用シーン説明（指示書要件）
-// - description: 商品概要
-// - image: 使用画像
+// - name: 商品名 / brand: ブランド / scene: 使用シーン / description: 商品概要
+// - price: 税込価格（円） / image: Shopify 上の画像ファイル名 / handle: ストア内の商品ページ識別子
 const products = [
   {
-    name: "TAJEZZO N6mini",
+    name: "ナクシュ スポーツサングラス TR90フレーム",
+    brand: "ナクシュ",
+    scene: "サイクリング・ランニングなどのスポーツシーンに。",
+    description:
+      "TR90フレームとPCレンズを採用した、約38gの軽量スポーツサングラス。",
+    price: 2680,
+    image: "27ee700b46054f2f868a1dfba797fc67_tplv-aphluv4xwc-origin-jpeg.jpg",
+    handle: "ナクシュ-スポーツサングラス-tr90フレーム-pcレンズ-約38g-サイクリング-ランニング用",
+  },
+  {
+    name: "TAJEZZO N7L リュック 25L",
     brand: "TAJEZZO",
-    scene: "通勤・通学・街歩きなど、毎日の都市移動に。",
+    scene: "通勤・通学・出張・旅行に。",
     description:
-      "ミニマルな外観と高い収納性を兼ね備えたコンパクトモデル。日常のあらゆるシーンに寄り添います。",
-    image:
-      "https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=700&q=80",
+      "25L容量でポーチ1L付き。CORDURA素材でPC収納にも対応するブラックのリュック。",
+    price: 28880,
+    image: "e34ad91bf2754ce2acb2e515531be37b_tplv-aphluv4xwc-origin-jpeg.jpg",
+    handle: "tajezzo-n7l-リュック-25l-ポーチ1l付き-cordura素材-pc収納-ブラック",
   },
   {
-    name: "TAJEZZO N2",
+    name: "TAJEZZO N9 レッグバッグ",
     brand: "TAJEZZO",
-    scene: "移動の多いビジネスシーンや旅先に。",
+    scene: "街歩きやサイクリングなど、身軽に動きたい日に。",
     description:
-      "軽快さを重視したショルダースタイル。必要なものをコンパクトにまとめられる実用性を備えています。",
-    image:
-      "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=700&q=80",
+      "約300gの軽量レッグバッグ。CORDURA素材で、ウエストは90〜145cmで調節できます。",
+    price: 12880,
+    image: "2a632a87994b41dda4d69226ca08b2f4_tplv-aphluv4xwc-origin-jpeg.jpg",
+    handle: "tajezzo-n9-レッグバッグ-約300g-cordura素材-ウエスト調節90-145cm-ブラック",
   },
   {
-    name: "TAJEZZO N6S",
+    name: "TAJEZZO N12 バックパック 17L",
     brand: "TAJEZZO",
-    scene: "通勤・通学・短距離移動のデイリーユースに。",
+    scene: "通勤・通学・旅行に。",
     description:
-      "ミニマルさと収納力のバランスに優れたデイリーバッグ。シンプルなスタイリングに自然になじみます。",
-    image:
-      "https://images.unsplash.com/photo-1547949003-9792a18a2601?w=700&q=80",
+      "17L容量でPC収納に対応。撥水仕様のバックパック。",
+    price: 16880,
+    image: "58f86a59b89940ab8a1c0683bf7cde0e_tplv-aphluv4xwc-origin-jpeg.jpg",
+    handle: "tajezzo-n12-バックパック-17l-pc収納-通勤-通学-旅行-撥水",
   },
   {
-    name: "TAJEZZO N13",
+    name: "TAJEZZO N10 ボストンバッグ 35L",
     brand: "TAJEZZO",
-    scene: "都市から旅先まで、幅広いライフスタイルに。",
+    scene: "旅行・ジムに。",
     description:
-      "都市的なルックスと旅先での実用性を両立。長時間の使用にも配慮した設計が特徴です。",
-    image:
-      "https://images.unsplash.com/photo-1581605405669-fcdf81165afa?w=700&q=80",
+      "35L容量の2WAYボストンバッグ。ショルダーストラップ付き。",
+    price: 17880,
+    image: "1e2f6273151e4098b7c5bf1c8c022a91_tplv-aphluv4xwc-origin-jpeg.jpg",
+    handle: "tajezzo-n10-ボストンバッグ-35l-2way-ショルダーストラップ付き-旅行-ジム用-ブラック",
   },
   {
-    name: "時行 トレッキングポール",
-    brand: "時行",
-    scene: "登山・トレッキング・フィールドワークに。",
+    name: "TAJEZZO N12 PRO バックパック 20L",
+    brand: "TAJEZZO",
+    scene: "通勤・出張・旅行に。",
     description:
-      "安定した歩行を支える実用性重視のトレッキングポール。長時間のアウトドア利用にも適しています。",
-    image:
-      "https://images.unsplash.com/photo-1551632811-561732d1e306?w=700&q=80",
+      "20L容量のブラックのバックパック。",
+    price: 36822,
+    image: "505b794346944be99245d5935b278e00_tplv-aphluv4xwc-origin-jpeg.jpg",
+    handle: "tajezzo-n12-pro-バックパック-20l-ブラック-通勤-出張-旅行",
   },
   {
-    name: "catchwind アウトドアアイウェア",
-    brand: "catchwind",
-    scene: "ランニング・サイクリング・アウトドアアクティビティに。",
+    name: "SHIXING トレッキングポール 3Kカーボン",
+    brand: "SHIXING（時行）",
+    scene: "登山・トレッキングに。",
     description:
-      "風や光、砂ぼこりから視界を守り、快適な視認性を保つアウトドア用アイウェア。機能性とスポーティーなデザインを両立。",
-    image:
-      "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=700&q=80",
+      "3Kカーボン製で伸縮57〜120cm、約159g。レバーロック式のトレッキングポール（1本）。",
+    price: 2580,
+    image: "e0d4bc77036c451d8dab309f4d1ce983_tplv-aphluv4xwc-origin-jpeg.jpg",
+    handle: "shixing-トレッキングポール-3kカーボン-伸縮57-120cm-約159g-レバーロック-1本",
+  },
+  {
+    name: "SHIXING 探跡 トレッキングポール 7075",
+    brand: "SHIXING（時行）",
+    scene: "登山・トレッキングに。",
+    description:
+      "7075アルミ製の3段伸縮（63〜135cm）。コルクグリップのトレッキングポール（1本）。",
+    price: 1980,
+    image: "56dd52ba6a334f4392e39828e2eee5c8_tplv-aphluv4xwc-origin-jpeg.jpg",
+    handle: "shixing-探跡-トレッキングポール-7075アルミ-3段伸縮63-135cm-コルクグリップ-1本",
+  },
+  {
+    name: "SHIXING 折りたたみトレッキングポール 5段式",
+    brand: "SHIXING（時行）",
+    scene: "登山・トレッキングで、持ち運びやすさを重視する方に。",
+    description:
+      "5段式で収納時は約35cm。長さ105〜120cm、約189gの折りたたみトレッキングポール（1本）。",
+    price: 2180,
+    image: "b72b7a60e45b433695ec87f2bd34ad0d_tplv-aphluv4xwc-origin-jpeg.jpg",
+    handle: "shixing-折りたたみトレッキングポール-5段式-収納約35cm-長さ105-120cm-約189g-1本",
+  },
+  {
+    name: "CATCH WIND スポーツサングラス TR90",
+    brand: "CATCH WIND",
+    scene: "ランニング・サイクリング・アウトドアに。",
+    description:
+      "TR90フレームでインナーフレーム付き。レッドのスポーツサングラス。",
+    price: 2480,
+    image: "cd87673a9c074a40a7b72dca8ab20b55_tplv-aphluv4xwc-origin-jpeg.jpg",
+    handle: "catch-wind-スポーツサングラス-tr90フレーム-インナーフレーム付き-レッド",
   },
 ]
 
@@ -90,27 +136,39 @@ export function Products() {
           </p>
           <h2 className="font-serif text-3xl md:text-4xl mb-6">取扱商品</h2>
           <p className="text-muted-foreground max-w-3xl mx-auto leading-relaxed text-pretty">
-            SENKIN株式会社で取り扱う主要商品をご紹介します。
-            本ページは商品のご紹介を目的としており、販売・購入機能は設けておりません。
-            具体的な価格・在庫・お取引条件につきましては、
-            お問い合わせフォームよりご連絡ください。
+            SENKIN株式会社のオンラインストアで取り扱う主な商品をご紹介します。
+            ご購入は各商品の「購入する」からオンラインストアへお進みください。
+            法人のお取引・卸売のご相談は、お問い合わせフォームよりご連絡ください。
           </p>
+          <a
+            href={SHOP_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-block mt-8 bg-foreground text-background px-8 py-3 text-sm tracking-wider hover:opacity-90 transition-opacity"
+          >
+            オンラインストアを見る
+          </a>
         </motion.div>
 
         {/* 商品グリッド */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {products.map((product, index) => (
-            <ProductCard key={product.name} product={product} index={index} />
+            <ProductCard key={product.handle} product={product} index={index} />
           ))}
         </div>
 
-        {/* 最下部の統一説明 */}
+        {/* 最下部の案内 */}
         <p className="text-center text-sm text-muted-foreground mt-12">
-          ※ 詳細は
-          <a href="#contact" className="underline underline-offset-4 mx-1">
-            お問い合わせ
+          ※ 在庫・配送・返品等の条件は、
+          <a
+            href={`${SHOP_URL}/policies/legal-notice`}
+            target="_blank"
+            rel="noreferrer"
+            className="underline underline-offset-4 mx-1"
+          >
+            特定商取引法に基づく表記
           </a>
-          ください。
+          をご確認ください。
         </p>
       </div>
     </section>
@@ -118,8 +176,7 @@ export function Products() {
 }
 
 // 個別商品カード。
-// 商品画像 + ブランドバッジ + 商品名 + 使用シーン + 説明文 の構成。
-// 価格・購入ボタンは一切表示しない（指示書要件）。
+// 商品画像 + ブランド + 商品名 + 使用シーン + 説明文 + 税込価格 + 購入ボタン の構成。
 function ProductCard({
   product,
   index,
@@ -129,6 +186,7 @@ function ProductCard({
 }) {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: "-50px" })
+  const productUrl = `${SHOP_URL}/products/${product.handle}`
 
   return (
     <motion.div
@@ -140,13 +198,14 @@ function ProductCard({
     >
       <div className="relative aspect-square overflow-hidden bg-background">
         <img
-          src={product.image}
+          src={`${SHOP_IMAGE_BASE}${product.image}?width=700`}
           alt={product.name}
+          loading="lazy"
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
       </div>
       <div className="p-6">
-        {/* ブランドバッジ */}
+        {/* ブランド */}
         <p className="text-[10px] tracking-[0.25em] text-muted-foreground mb-2">
           {product.brand}
         </p>
@@ -157,9 +216,20 @@ function ProductCard({
         <p className="text-sm text-muted-foreground leading-relaxed text-pretty">
           {product.description}
         </p>
-        <p className="text-xs text-muted-foreground mt-4 pt-4 border-t border-border">
-          ※ 詳細はお問い合わせください
-        </p>
+        <div className="mt-4 pt-4 border-t border-border flex items-center justify-between gap-4">
+          <p className="text-base font-medium">
+            ¥{product.price.toLocaleString("ja-JP")}
+            <span className="text-xs text-muted-foreground ml-1">（税込）</span>
+          </p>
+          <a
+            href={productUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="bg-foreground text-background px-5 py-2 text-xs tracking-wider hover:opacity-90 transition-opacity"
+          >
+            購入する
+          </a>
+        </div>
       </div>
     </motion.div>
   )

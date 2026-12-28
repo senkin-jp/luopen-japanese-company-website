@@ -42,7 +42,7 @@ export function buildContentSecurityPolicy(): string {
     "form-action 'self' https://formspree.io",
     "frame-ancestors 'self'",
     `frame-src 'self'${frameExtra}`,
-    "img-src 'self' data: blob: https://images.unsplash.com",
+    "img-src 'self' data: blob: https://images.unsplash.com https://cdn.shopify.com",
     "font-src 'self' data: https://fonts.gstatic.com",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     `script-src ${scriptSrc}`,
