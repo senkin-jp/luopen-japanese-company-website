@@ -1,6 +1,6 @@
 // 特定商取引法に基づく表記ページ。
-// 本サイトは商品のオンライン販売を行わないが、信頼性・コンプライアンス観点で
-// 特商法に準ずる情報開示をコーポレートサイト上で行う。
+// オンラインストア（https://shop.senkin.jp）での販売条件と、事業者情報を表示する。
+// ストア内の「特定商取引法に基づく表記」と内容を一致させること。
 
 import type { Metadata } from "next"
 import {
@@ -12,7 +12,7 @@ import {
 export const metadata: Metadata = {
   title: "特定商取引法に基づく表記 | SENKIN株式会社",
   description:
-    "SENKIN株式会社の特定商取引法に基づく表記ページです。事業者情報、事業内容、連絡先等を記載しています。",
+    "SENKIN株式会社の特定商取引法に基づく表記ページです。事業者情報、オンラインストアでの販売条件、連絡先等を記載しています。",
 }
 
 export default function LegalPage() {
@@ -20,16 +20,15 @@ export default function LegalPage() {
     <LegalLayout
       title="特定商取引法に基づく表記"
       subtitle="SPECIFIED COMMERCIAL TRANSACTIONS ACT"
-      updatedAt="2026年4月"
+      updatedAt="2026年12月"
     >
-      {/* 冒頭注記：本サイトが販売機能を持たないことを明示 */}
       <LegalSection heading="本表記について">
         <p>
-          本ページは、SENKIN株式会社が運営するコーポレートサイトにおける
-          事業者情報の開示を目的としています。
-          本サイトは商品・サービスのオンライン販売を行わない情報提供サイトですが、
-          お取引先様・行政機関・金融機関等からのご確認に資するため、
-          特定商取引法に基づく表記に準拠した形で事業者情報を掲載しています。
+          本ページは、SENKIN株式会社の事業者情報と、オンラインストア
+          （https://shop.senkin.jp）での販売条件を表示するものです。
+          ストア内の「特定商取引法に基づく表記」も併せてご確認ください。
+          法人向けの卸売・運営支援などのお取引につきましては、
+          お問い合わせのうえ、個別にご案内いたします。
         </p>
       </LegalSection>
 
@@ -37,16 +36,19 @@ export default function LegalPage() {
       <LegalSection heading="事業者情報">
         <dl>
           <LegalRow label="販売業者">SENKIN株式会社</LegalRow>
-          <LegalRow label="運営責任者">代表取締役</LegalRow>
+          <LegalRow label="運営統括責任者">羅 鵬</LegalRow>
           <LegalRow label="所在地">
             〒557-0015
             <br />
             大阪府大阪市西成区花園南二丁目7番-8 泰山ビル510室
           </LegalRow>
-          <LegalRow label="お問い合わせ">
-            メールアドレス：info@senkin.jp
+          <LegalRow label="電話番号">
+            080-6659-6999
             <br />
-            公式サイト：
+            受付時間：平日 10:00〜18:00（土日祝日・年末年始を除く）
+          </LegalRow>
+          <LegalRow label="メールアドレス">info@senkin.jp</LegalRow>
+          <LegalRow label="公式サイト">
             <a
               href="https://www.senkin.jp"
               className="underline underline-offset-4"
@@ -55,8 +57,16 @@ export default function LegalPage() {
             >
               www.senkin.jp
             </a>
-            <br />
-            ※ お電話でのお問い合わせは、メールにて事前にお問い合わせ時間を調整させていただきます。
+          </LegalRow>
+          <LegalRow label="オンラインストア">
+            <a
+              href="https://shop.senkin.jp"
+              className="underline underline-offset-4"
+              target="_blank"
+              rel="noreferrer"
+            >
+              shop.senkin.jp
+            </a>
           </LegalRow>
           <LegalRow label="事業内容">
             TikTok Shopを軸としたクロスボーダーEC運営／TikTok電商孵化／
@@ -65,28 +75,45 @@ export default function LegalPage() {
         </dl>
       </LegalSection>
 
-      {/* 取引条件（本サイトには販売機能がないため、対面取引に関する旨のみ記載） */}
-      <LegalSection heading="取引条件">
+      {/* 取引条件（オンラインストア） */}
+      <LegalSection heading="取引条件（オンラインストア）">
         <dl>
           <LegalRow label="販売価格">
-            本サイト上では商品の販売および価格表示を行っておりません。
-            お取引の価格につきましては、お問い合わせフォームよりご連絡の上、個別にご案内いたします。
+            各商品ページに税込価格で表示しています。
           </LegalRow>
           <LegalRow label="商品代金以外の必要料金">
-            お取引ごとに個別にご案内いたします。
+            送料は全国一律800円（税込）です。ご注文金額（税込）が10,000円以上の場合は送料無料です。
+            銀行振込・コンビニ払いをご利用の場合の振込手数料等は、お客様のご負担となる場合があります。
+            そのほかの決済手数料は当社が負担します。
           </LegalRow>
           <LegalRow label="お支払い方法">
-            銀行振込など、お取引内容に応じて個別にご案内いたします。
+            クレジットカード決済ほか、ご注文手続き画面に表示されるお支払い方法をご利用いただけます。
           </LegalRow>
           <LegalRow label="お支払い時期">
-            お取引内容に応じて個別にご案内いたします。
+            ご注文確定時にお支払いが確定します。
+            （銀行振込・コンビニ払いは、ご注文手続き画面に記載の期限までにお支払いください。）
           </LegalRow>
-          <LegalRow label="商品引渡時期">
-            お取引内容に応じて個別にご案内いたします。
+          <LegalRow label="商品の引渡し時期">
+            ご注文確定後、2営業日以内に発送いたします。発送後、通常3〜5営業日でお届けします。
+            在庫状況等により遅れる場合は、メールでご連絡します。
           </LegalRow>
           <LegalRow label="返品・交換について">
-            本サイトは販売機能を備えておりません。お取引後の返品・交換等につきましては、
-            個別契約に定める条件に従います。
+            商品に不良・破損がある場合、または誤った商品をお届けした場合は、
+            商品到着後7日以内にメールでご連絡ください。当社負担で交換または返金いたします。
+            お客様のご都合による返品は、未使用・未開封の商品に限り、商品到着後7日以内にご連絡いただいた場合にお受けします。
+            この場合の返送料はお客様のご負担となります。詳細は
+            <a
+              href="https://shop.senkin.jp/policies/refund-policy"
+              className="underline underline-offset-4"
+              target="_blank"
+              rel="noreferrer"
+            >
+              返品・返金ポリシー
+            </a>
+            をご確認ください。
+          </LegalRow>
+          <LegalRow label="法人のお取引">
+            卸売・運営支援などの法人向けのお取引は、価格・条件を個別にご案内いたします。
           </LegalRow>
         </dl>
       </LegalSection>
