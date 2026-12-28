@@ -36,7 +36,7 @@ export default function LegalPage() {
       <LegalSection heading="事業者情報">
         <dl>
           <LegalRow label="販売業者">SENKIN株式会社</LegalRow>
-          <LegalRow label="運営統括責任者">羅 鵬</LegalRow>
+          <LegalRow label="運営統括責任者">LUO PENG</LegalRow>
           <LegalRow label="所在地">
             〒557-0015
             <br />
