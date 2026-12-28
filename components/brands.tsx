@@ -27,7 +27,7 @@ const brands: Brand[] = [
     description:
       "都市生活に求められる機能性とミニマルな美しさを融合したバッグブランド。SENKIN株式会社は、TAJEZZOの日本市場における販売パートナーとして、TikTok Shopを中心に日本向けEC運営とブランド認知拡大を担当しています。",
     image:
-      "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=900&q=80",
+      "https://cdn.shopify.com/s/files/1/1023/4848/9000/files/1e2f6273151e4098b7c5bf1c8c022a91_tplv-aphluv4xwc-origin-jpeg.jpg?width=900",
   },
   {
     name: "時行",
@@ -36,7 +36,7 @@ const brands: Brand[] = [
     description:
       "登山・トレッキングシーンに寄り添う実用性重視のアウトドアブランド。クロスボーダーECチャネルを通じて、日本市場に向けてトレッキングポールなどのコア商品を展開しています。",
     image:
-      "https://images.unsplash.com/photo-1551632811-561732d1e306?w=900&q=80",
+      "https://cdn.shopify.com/s/files/1/1023/4848/9000/files/e0d4bc77036c451d8dab309f4d1ce983_tplv-aphluv4xwc-origin-jpeg.jpg?width=900",
   },
   {
     name: "catchwind",
@@ -45,7 +45,7 @@ const brands: Brand[] = [
     description:
       "アウトドアシーンの視界快適性と保護性を追求するアイウェアブランド。TikTok Shopをはじめとする各種ECチャネルを通じて、日本市場への本格展開を進めています。",
     image:
-      "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=900&q=80",
+      "https://cdn.shopify.com/s/files/1/1023/4848/9000/files/cd87673a9c074a40a7b72dca8ab20b55_tplv-aphluv4xwc-origin-jpeg.jpg?width=900",
   },
 ]
 
@@ -121,11 +121,11 @@ function BrandRow({ brand, index }: { brand: Brand; index: number }) {
 
       {/* 画像側：グレースケールから着色へのホバーエフェクト */}
       <div className={isEven ? "" : "lg:col-start-1 lg:row-start-1"}>
-        <div className="relative aspect-[4/3] overflow-hidden bg-secondary">
+        <div className="relative aspect-square overflow-hidden bg-secondary">
           <img
             src={brand.image}
             alt={brand.name}
-            className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
+            className="w-full h-full object-cover"
           />
         </div>
       </div>
