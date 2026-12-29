@@ -4,7 +4,8 @@ __v0_devtools.tsx
 __v0_jsx-dev-runtime.ts
 .snowflake/
 .v0-trash/
-.vercel/
+# Vercel のローカル出力。公開は GitHub Pages のみのためコメントアウトして痕跡を残す。
+# .vercel/
 next.user-config.*
 
 # Environment variables

@@ -18,7 +18,11 @@ This repository hosts a **static** Next.js site (exported to `out/` and deployed
    - Set `NEXT_PUBLIC_HCAPTCHA_SITE_KEY` in GitHub Actions **secrets** and pass it as an env var to the build step (do not commit secrets).
    - Link the **secret key** in the Formspree form settings so submissions are verified server-side.
 3. **Stronger headers (optional)**
+   - 本番公開は GitHub Pages。エッジで追加ヘッダーを付ける運用は現在使っていない。
+   <!--
+   以前の Cloudflare 向け記述。痕跡として残す。
    - If you put **Cloudflare** (or another CDN) in front of the site, add **HTTP** `Content-Security-Policy`, `Strict-Transport-Security`, etc. there. Meta CSP is a baseline; edge headers can be stricter.
+   -->
 
 ## Reporting vulnerabilities
 

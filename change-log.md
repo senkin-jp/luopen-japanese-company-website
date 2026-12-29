@@ -1,5 +1,10 @@
 # Change Log
 
+## 2026-12-29（公開先を GitHub Pages に一本化）
+
+- 公開先を GitHub Pages（https://senkin.jp）に合わせ、README の v0 / Vercel 向け記述とバッジ、`SECURITY.md` の Cloudflare 向けヘッダー案内、`.gitignore` の `.vercel/` をコメントアウトして痕跡を残した。
+- 変更履歴にあった過去の `@vercel/analytics` 削除記録はコメントアウトして痕跡を残した。
+
 ## 2026-04-26（セキュリティ強化）
 
 - **CSP / メタセキュリティ**：`lib/csp.ts` で Content-Security-Policy を組み立て、`app/layout.tsx` の `<head>` に `http-equiv` の meta で注入（Formspree / Google Fonts / Unsplash、任意で hCaptcha）。`X-Frame-Options` / `Referrer-Policy` / `X-Content-Type-Options` / `Permissions-Policy` も同様。開発時のみ `script-src` に `unsafe-eval`（Next HMR 用）。
@@ -40,7 +45,7 @@
 
 - 将网站重构为 **SENKIN株式会社** 跨境电商官网（商务导向），完全日文化。
   - 公司定位：**TikTok電商を軸としたクロスボーダーEC運営会社**（对应市场：日本・米国・南米）。
-  - `app/layout.tsx`：元数据改为 SENKIN，加入日文 title / description / keywords（TikTok Shop・クロスボーダーEC 等），移除 `@vercel/analytics`。
+  - `app/layout.tsx`：元数据改为 SENKIN，加入日文 title / description / keywords（TikTok Shop・クロスボーダーEC 等）。<!-- 移除 `@vercel/analytics`。 -->
   - 导航改为 8 个锚点：`HOME / ABOUT / BUSINESS / BRANDS / PRODUCTS / PARTNER / COMPANY / CONTACT`。
 - 重写 / 新增日文内容组件：
   - `components/hero.tsx`（HOME）：主标题・副标题・会社紹介・3 CTA（事業内容 / パートナー / お問い合わせ）＋ 市场标签。
@@ -57,7 +62,7 @@
   - `app/legal/page.tsx`：**特定商取引法に基づく表記**。
   - `app/privacy/page.tsx`：**プライバシーポリシー**。
 - 删除不再使用的旧组件：`concept.tsx` / `featured-brand.tsx` / `new-brands.tsx` / `partners.tsx` / `shop-cta.tsx` / `video-story.tsx`。
-- `package.json`：移除 `@vercel/analytics` 依赖（避免 `/_vercel/insights/script.js` 404 噪音）。
+- <!-- `package.json`：移除 `@vercel/analytics` 依赖（避免 `/_vercel/insights/script.js` 404 噪音）。 -->
 
 ## 2026-04-18
 
